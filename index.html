@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DhanBazaar - Stock Market, Demat & Investment Education</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#050b16;
+  --bg2:#081426;
+  --card:#0d1d33;
+  --glass:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.13);
+  --text:#f2f7ff;
+  --muted:#9fb2ca;
+  --green:#00e68a;
+  --blue:#27b7ff;
+  --yellow:#ffd166;
+  --red:#ff5b7f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+section{padding:90px 7%}
+.gradient{
+  background:linear-gradient(90deg,var(--green),var(--blue));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:14px 24px;
+  border-radius:50px;
+  border:none;
+  background:linear-gradient(135deg,var(--green),var(--blue));
+  color:#03101d;
+  font-weight:800;
+  cursor:pointer;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 15px 45px rgba(0,230,138,.25)}
+.btn-outline{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+}
+.title{
+  max-width:780px;
+  margin:0 auto 50px;
+  text-align:center;
+}
+.title h2{
+  font-size:42px;
+  margin-bottom:14px;
+}
+.title p{
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* Navbar */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:999;
+  padding:17px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(5,11,22,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-size:27px;
+  font-weight:900;
+}
+.logo span{color:var(--green)}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+.nav-links a{
+  font-size:14px;
+  color:var(--muted);
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--green)}
+.menu{display:none;font-size:24px;cursor:pointer}
+
+/* Hero */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:50px;
+  padding-top:130px;
+  background:
+  radial-gradient(circle at 10% 20%,rgba(0,230,138,.2),transparent 35%),
+  radial-gradient(circle at 90% 20%,rgba(39,183,255,.18),transparent 35%);
+}
+.hero h1{
+  font-size:62px;
+  line-height:1.06;
+  margin-bottom:22px;
+}
+.hero p{
+  color:var(--muted);
+  font-size:18px;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+.hero-actions{display:flex;gap:15px;flex-wrap:wrap}
+.trust{
+  margin-top:28px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.trust span{
+  padding:10px 14px;
+  border-radius:30px;
+  background:var(--glass);
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+.dashboard{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:24px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 30px 90px rgba(0,0,0,.35);
+  animation:float 5s ease-in-out infinite;
+}
+.market-card{
+  background:#07111f;
+  border-radius:22px;
+  padding:20px;
+  border:1px solid var(--border);
+}
+.market-row{
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:rgba(255,255,255,.05);
+  border-radius:15px;
+  margin-bottom:12px;
+}
+.up{color:var(--green)}
+.down{color:var(--red)}
+
+/* Cards */
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.grid-4{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+.card{
+  padding:28px;
+  border-radius:24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+  border:1px solid var(--border);
+  transition:.35s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--green);
+}
+.card i{
+  font-size:32px;
+  color:var(--green);
+  margin-bottom:18px;
+}
+.card h3{margin-bottom:12px}
+.card p{
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+}
+
+/* Ticker */
+.ticker{
+  overflow:hidden;
+  background:#07111f;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:16px 0;
+}
+.ticker-track{
+  display:flex;
+  gap:40px;
+  animation:ticker 25s linear infinite;
+  white-space:nowrap;
+}
+.ticker span{color:var(--muted)}
+.ticker b{color:var(--text)}
+
+/* Calculator */
+.calculator{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+.calc-box{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:26px;
+  padding:28px;
+}
+input,select,textarea{
+  width:100%;
+  padding:15px;
+  margin-bottom:14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:#06111f;
+  color:white;
+  outline:none;
+}
+.result{
+  background:#06111f;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+}
+.result div{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:12px;
+  color:var(--muted);
+}
+.result strong{color:var(--green)}
+
+/* Process */
+.step{
+  position:relative;
+}
+.step span{
+  font-size:46px;
+  font-weight:900;
+  color:rgba(0,230,138,.22);
+}
+
+/* IPO */
+.ipo-table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--glass);
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.ipo-table th,.ipo-table td{
+  padding:18px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+.ipo-table th{color:var(--green)}
+.ipo-table td{color:var(--muted)}
+
+/* Stats */
+.stat{text-align:center}
+.stat h3{
+  font-size:42px;
+  color:var(--green);
+}
+
+/* FAQ */
+.faq-item{
+  max-width:900px;
+  margin:14px auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+.faq-q{
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  cursor:pointer;
+  font-weight:700;
+}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  padding:0 20px;
+  color:var(--muted);
+  line-height:1.7;
+  transition:.35s;
+}
+.faq-item.active .faq-a{
+  max-height:250px;
+  padding:0 20px 20px;
+}
+
+/* Contact */
+.contact{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:30px;
+}
+form{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:26px;
+  padding:28px;
+}
+textarea{height:140px;resize:none}
+
+/* Legal */
+.legal-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-top:22px;
+}
+.legal-links a{
+  color:var(--green);
+  cursor:pointer;
+  font-size:14px;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.78);
+  z-index:2000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-content{
+  max-width:900px;
+  max-height:85vh;
+  overflow:auto;
+  background:#081426;
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:35px;
+  line-height:1.8;
+}
+.close{
+  float:right;
+  color:var(--red);
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* Footer */
+footer{
+  background:#030812;
+  padding:55px 7%;
+  border-top:1px solid var(--border);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:30px;
+}
+footer p,footer a{
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+footer h4{margin-bottom:14px}
+.socials{
+  display:flex;
+  gap:14px;
+  margin-top:18px;
+}
+.socials i{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--glass);
+  color:var(--green);
+}
+
+/* Reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(45px);
+  transition:1s;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+@keyframes ticker{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+@media(max-width:1000px){
+  .hero,.calculator,.contact{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:44px}
+}
+@media(max-width:650px){
+  section{padding:70px 6%}
+  .nav-links{
+    position:absolute;
+    top:68px;
+    right:-100%;
+    width:80%;
+    min-height:100vh;
+    background:#050b16;
+    flex-direction:column;
+    align-items:flex-start;
+    padding:35px;
+    transition:.4s;
+  }
+  .nav-links.active{right:0}
+  .menu{display:block}
+  .grid-3,.grid-4{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .title h2{font-size:31px}
+  .hero-actions{flex-direction:column}
+  .ipo-table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">Dhan<span>Bazaar</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#demat">Demat</a>
+    <a href="#products">Products</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#ipo">IPO</a>
+    <a href="#academy">Academy</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="menu" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+</nav>
+
+<section class="hero" id="home">
+  <div>
+    <h1>India’s Smart Platform for <span class="gradient">Stock Market Learning</span> & Demat Guidance</h1>
+    <p>DhanBazaar helps beginners understand stock market basics, demat accounts, IPOs, mutual funds, trading concepts, brokerage charges, and financial literacy with simple, clean, and practical education.</p>
+    <div class="hero-actions">
+      <a href="#demat" class="btn"><i class="fa-solid fa-user-plus"></i> Open Demat Account</a>
+      <a href="#academy" class="btn btn-outline"><i class="fa-solid fa-graduation-cap"></i> Start Learning</a>
+    </div>
+    <div class="trust">
+      <span><i class="fa-solid fa-shield"></i> Risk Awareness First</span>
+      <span><i class="fa-solid fa-bolt"></i> Beginner Friendly</span>
+      <span><i class="fa-solid fa-lock"></i> Secure Guidance</span>
+    </div>
+  </div>
+
+  <div class="dashboard">
+    <div class="market-card">
+      <h3 style="margin-bottom:18px;">Market Overview</h3>
+      <div class="market-row"><b>NIFTY 50</b><span class="up">+1.24%</span></div>
+      <div class="market-row"><b>SENSEX</b><span class="up">+0.88%</span></div>
+      <div class="market-row"><b>BANK NIFTY</b><span class="down">-0.32%</span></div>
+      <div class="market-row"><b>INDIA VIX</b><span class="up">+2.16%</span></div>
+      <div class="market-row"><b>GOLD</b><span class="up">+0.41%</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span><b>NIFTY 50</b> 24,850 <span class="up">+1.24%</span></span>
+    <span><b>SENSEX</b> 81,200 <span class="up">+0.88%</span></span>
+    <span><b>BANK NIFTY</b> 52,400 <span class="down">-0.32%</span></span>
+    <span><b>FINNIFTY</b> 23,700 <span class="up">+0.61%</span></span>
+    <span><b>GOLD</b> 72,500 <span class="up">+0.41%</span></span>
+    <span><b>SILVER</b> 91,100 <span class="down">-0.12%</span></span>
+    <span><b>NIFTY 50</b> 24,850 <span class="up">+1.24%</span></span>
+    <span><b>SENSEX</b> 81,200 <span class="up">+0.88%</span></span>
+  </div>
+</div>
+
+<section id="about" class="reveal">
+  <div class="title">
+    <h2>About <span class="gradient">DhanBazaar</span></h2>
+    <p>DhanBazaar is designed for people who want to enter the stock market with education, clarity, and risk awareness instead of random tips or emotional decisions.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><i class="fa-solid fa-chart-line"></i><h3>Market Education</h3><p>Learn equity, indices, sectors, chart basics, risk management, and long-term investing.</p></div>
+    <div class="card"><i class="fa-solid fa-wallet"></i><h3>Demat Guidance</h3><p>Understand demat accounts, KYC, PAN, Aadhaar, brokerage charges, and account opening flow.</p></div>
+    <div class="card"><i class="fa-solid fa-scale-balanced"></i><h3>Risk Disclosure</h3><p>We promote responsible investing and clearly explain market risks before any financial action.</p></div>
+  </div>
+</section>
+
+<section id="demat" class="reveal">
+  <div class="title">
+    <h2>Open Your <span class="gradient">Demat Account</span></h2>
+    <p>Simple account-opening awareness and step-by-step guidance for new investors.</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="card"><i class="fa-solid fa-id-card"></i><h3>PAN Verification</h3><p>Understand the documents required for a valid demat and trading account.</p></div>
+    <div class="card"><i class="fa-solid fa-fingerprint"></i><h3>Aadhaar KYC</h3><p>Learn how online KYC works with Aadhaar-based verification.</p></div>
+    <div class="card"><i class="fa-solid fa-file-signature"></i><h3>Paperless Process</h3><p>Get educated about digital forms, e-sign, and verification steps.</p></div>
+    <div class="card"><i class="fa-solid fa-headset"></i><h3>Support Guidance</h3><p>Get beginner-friendly assistance for understanding the demat journey.</p></div>
+  </div>
+</section>
+
+<section id="products" class="reveal">
+  <div class="title">
+    <h2>Investment & Trading <span class="gradient">Products</span></h2>
+    <p>Explore popular financial products with easy explanations.</p>
+  </div>
+
+  <div class="grid-4">
+    <div class="card"><i class="fa-solid fa-arrow-trend-up"></i><h3>Stocks</h3><p>Understand how equity shares work and how investors participate in companies.</p></div>
+    <div class="card"><i class="fa-solid fa-piggy-bank"></i><h3>Mutual Funds</h3><p>Learn SIP, direct funds, compounding, diversification, and long-term planning.</p></div>
+    <div class="card"><i class="fa-solid fa-rocket"></i><h3>IPO</h3><p>Track upcoming IPO concepts, listing basics, subscription status, and risks.</p></div>
+    <div class="card"><i class="fa-solid fa-layer-group"></i><h3>ETF</h3><p>Learn exchange-traded funds and index-based investing.</p></div>
+    <div class="card"><i class="fa-solid fa-chart-simple"></i><h3>F&O</h3><p>Understand futures and options basics with strong risk education.</p></div>
+    <div class="card"><i class="fa-solid fa-coins"></i><h3>Commodity</h3><p>Learn gold, silver, crude oil, and commodity market basics.</p></div>
+    <div class="card"><i class="fa-solid fa-building-columns"></i><h3>Bonds</h3><p>Understand fixed-income products and debt investment basics.</p></div>
+    <div class="card"><i class="fa-solid fa-calendar-check"></i><h3>SIP</h3><p>Learn disciplined investing and rupee-cost averaging.</p></div>
+  </div>
+</section>
+
+<section id="calculator" class="reveal">
+  <div class="title">
+    <h2>Brokerage <span class="gradient">Calculator</span></h2>
+    <p>Calculate estimated brokerage, charges, and possible profit or loss.</p>
+  </div>
+
+  <div class="calculator">
+    <div class="calc-box">
+      <select id="segment">
+        <option>Equity Delivery</option>
+        <option>Intraday</option>
+        <option>F&O</option>
+        <option>Commodity</option>
+      </select>
+      <input type="number" id="buy" placeholder="Buy Price">
+      <input type="number" id="sell" placeholder="Sell Price">
+      <input type="number" id="qty" placeholder="Quantity">
+      <button class="btn" onclick="calculateBrokerage()">Calculate Charges</button>
+    </div>
+
+    <div class="result">
+      <div><span>Turnover</span><strong id="turnover">₹0</strong></div>
+      <div><span>Estimated Brokerage</span><strong id="brokerage">₹0</strong></div>
+      <div><span>Other Charges</span><strong id="charges">₹0</strong></div>
+      <div><span>Net P/L</span><strong id="profit">₹0</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="reveal">
+  <div class="title">
+    <h2>How It <span class="gradient">Works</span></h2>
+  </div>
+
+  <div class="grid-4">
+    <div class="card step"><span>01</span><h3>Learn Basics</h3><p>Start with stocks, demat, IPO, mutual funds, and trading concepts.</p></div>
+    <div class="card step"><span>02</span><h3>Compare Options</h3><p>Understand brokerage, platforms, charges, features, and account process.</p></div>
+    <div class="card step"><span>03</span><h3>Practice Analysis</h3><p>Learn charts, news impact, sectors, financial ratios, and risk planning.</p></div>
+    <div class="card step"><span>04</span><h3>Take Action</h3><p>Make informed decisions with education, patience, and discipline.</p></div>
+  </div>
+</section>
+
+<section id="ipo" class="reveal">
+  <div class="title">
+    <h2>IPO <span class="gradient">Tracker</span></h2>
+    <p>Sample IPO section for upcoming, current, and listed IPO information.</p>
+  </div>
+
+  <table class="ipo-table">
+    <tr>
+      <th>Company</th>
+      <th>Status</th>
+      <th>Price Band</th>
+      <th>Listing Date</th>
+      <th>Risk</th>
+    </tr>
+    <tr>
+      <td>Alpha Tech Ltd</td>
+      <td>Upcoming</td>
+      <td>₹120 - ₹135</td>
+      <td>Coming Soon</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>Green Finance Ltd</td>
+      <td>Open</td>
+      <td>₹210 - ₹225</td>
+      <td>Coming Soon</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>Urban Infra Ltd</td>
+      <td>Listed</td>
+      <td>₹95 - ₹100</td>
+      <td>Listed</td>
+      <td>Medium</td>
+    </tr>
+  </table>
+</section>
+
+<section id="academy" class="reveal">
+  <div class="title">
+    <h2>DhanBazaar <span class="gradient">Learning Academy</span></h2>
+    <p>SEO-friendly educational section for beginners and active learners.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><i class="fa-solid fa-book-open"></i><h3>Beginner Stock Course</h3><p>What is stock market, NSE, BSE, indices, shares, order types, and basic investing.</p></div>
+    <div class="card"><i class="fa-solid fa-chart-pie"></i><h3>Technical Analysis</h3><p>Candlesticks, trendlines, support, resistance, moving averages, and volume basics.</p></div>
+    <div class="card"><i class="fa-solid fa-magnifying-glass-chart"></i><h3>Fundamental Analysis</h3><p>Revenue, profit, debt, PE ratio, ROE, market cap, and company research basics.</p></div>
+  </div>
+</section>
+
+<section id="news" class="reveal">
+  <div class="title">
+    <h2>Market <span class="gradient">News & Insights</span></h2>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><i class="fa-solid fa-newspaper"></i><h3>Daily Market Updates</h3><p>Simple breakdowns of market trends, sector movement, and major financial updates.</p></div>
+    <div class="card"><i class="fa-solid fa-globe"></i><h3>Global Markets</h3><p>Understand how global events, crude oil, dollar index, and interest rates affect markets.</p></div>
+    <div class="card"><i class="fa-solid fa-indian-rupee-sign"></i><h3>Personal Finance</h3><p>Learn budgeting, saving, SIP, emergency funds, insurance, and wealth basics.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="grid-4">
+    <div class="card stat"><h3 data-count="5000">0</h3><p>Learners Reached</p></div>
+    <div class="card stat"><h3 data-count="120">0</h3><p>Topics Covered</p></div>
+    <div class="card stat"><h3 data-count="25">0</h3><p>Guides Published</p></div>
+    <div class="card stat"><h3 data-count="100">0</h3><p>Risk Awareness</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="title">
+    <h2>Customer <span class="gradient">Reviews</span></h2>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><p>“DhanBazaar helped me understand demat and stock market basics clearly.”</p><br><b>Rahul Sharma</b></div>
+    <div class="card"><p>“The platform explains difficult financial concepts in simple language.”</p><br><b>Priya Verma</b></div>
+    <div class="card"><p>“Best for beginners who want to learn before investing.”</p><br><b>Amit Jain</b></div>
+  </div>
+</section>
+
+<section id="faq" class="reveal">
+  <div class="title">
+    <h2>Frequently Asked <span class="gradient">Questions</span></h2>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Is DhanBazaar a broker? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-a">DhanBazaar is currently presented as an educational and informational platform. If you offer brokerage services, proper registrations and compliance are required.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Do you provide stock tips? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-a">No guaranteed stock tips are provided. Any information shown is for education only. Users should consult a registered advisor before investing.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Is stock market investing risky? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-a">Yes. Stock market investments are subject to market risks. Prices can move up or down, and losses are possible.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q">Can beginners learn here? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-a">Yes. DhanBazaar is created with beginner-friendly language, practical examples, and simple explanations.</div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="title">
+    <h2>Contact <span class="gradient">DhanBazaar</span></h2>
+    <p>Need help with stock market learning, demat basics, or financial education? Send us your message.</p>
+  </div>
+
+  <div class="contact">
+    <div class="card">
+      <h3>Get in Touch</h3>
+      <p style="color:var(--muted);line-height:1.8;margin-top:14px;">
+        Email: support@dhanbazaar.in<br>
+        Phone: +91 98765 43210<br>
+        Location: India<br>
+        Support Time: Monday to Saturday, 10 AM - 6 PM
+      </p>
+
+      <div class="legal-links">
+        <a onclick="openModal('privacy')">Privacy Policy</a>
+        <a onclick="openModal('terms')">Terms</a>
+        <a onclick="openModal('disclaimer')">Disclaimer</a>
+        <a onclick="openModal('risk')">Risk Disclosure</a>
+        <a onclick="openModal('refund')">Refund Policy</a>
+        <a onclick="openModal('kyc')">KYC Policy</a>
+      </div>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Mobile Number">
+      <select required>
+        <option value="">Select Interest</option>
+        <option>Demat Account Guidance</option>
+        <option>Stock Market Learning</option>
+        <option>IPO Information</option>
+        <option>Mutual Fund Basics</option>
+        <option>Support Query</option>
+      </select>
+      <textarea placeholder="Write your message..." required></textarea>
+      <button class="btn" type="submit">Submit Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo">Dhan<span>Bazaar</span></div>
+      <p style="margin-top:15px;">DhanBazaar is a stock market education and financial awareness platform built for Indian investors and beginners.</p>
+      <div class="socials">
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-linkedin"></i>
+        <i class="fa-brands fa-x-twitter"></i>
+      </div>
+    </div>
+
+    <div>
+      <h4>Company</h4>
+      <a href="#about">About</a><br>
+      <a href="#contact">Contact</a><br>
+      <a href="#news">Market News</a><br>
+      <a href="#academy">Academy</a>
+    </div>
+
+    <div>
+      <h4>Products</h4>
+      <a href="#products">Stocks</a><br>
+      <a href="#products">Mutual Funds</a><br>
+      <a href="#ipo">IPO</a><br>
+      <a href="#calculator">Calculator</a>
+    </div>
+
+    <div>
+      <h4>Legal</h4>
+      <a onclick="openModal('privacy')">Privacy Policy</a><br>
+      <a onclick="openModal('terms')">Terms</a><br>
+      <a onclick="openModal('disclaimer')">Disclaimer</a><br>
+      <a onclick="openModal('risk')">Risk Disclosure</a>
+    </div>
+  </div>
+
+  <p style="margin-top:35px;border-top:1px solid var(--border);padding-top:20px;">
+    © 2026 DhanBazaar. All Rights Reserved. Stock market investments are subject to market risks.
+  </p>
+</footer>
+
+<div class="modal" id="privacy">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('privacy')">&times;</span>
+    <h2>Privacy Policy</h2>
+    <p>DhanBazaar respects your privacy. We may collect your name, email, phone number, and enquiry details when you submit a form. This data is used to respond to your query and improve our services.</p>
+    <p>We do not sell your personal information. Third-party tools such as hosting, analytics, email, or advertising platforms may collect limited technical data.</p>
+  </div>
+</div>
+
+<div class="modal" id="terms">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('terms')">&times;</span>
+    <h2>Terms & Conditions</h2>
+    <p>By using DhanBazaar, you agree to use this website only for lawful and educational purposes. Content on this website is for general awareness and does not replace professional financial advice.</p>
+    <p>You may not copy, misuse, resell, or misrepresent our website content without permission.</p>
+  </div>
+</div>
+
+<div class="modal" id="disclaimer">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('disclaimer')">&times;</span>
+    <h2>Disclaimer</h2>
+    <p>DhanBazaar does not guarantee returns, profits, or investment performance. Market data, examples, IPO names, and numbers used on this website may be sample data for display purposes.</p>
+    <p>Please consult a SEBI-registered investment advisor before making any financial decision.</p>
+  </div>
+</div>
+
+<div class="modal" id="risk">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('risk')">&times;</span>
+    <h2>Risk Disclosure</h2>
+    <p>Stock market trading and investing involve risk. Prices may move up or down. Past performance does not guarantee future returns. Derivatives, intraday trading, and leveraged products carry higher risk.</p>
+  </div>
+</div>
+
+<div class="modal" id="refund">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('refund')">&times;</span>
+    <h2>Refund Policy</h2>
+    <p>If DhanBazaar offers paid educational products in the future, refund eligibility will depend on the product type, access status, and terms mentioned at the time of purchase.</p>
+  </div>
+</div>
+
+<div class="modal" id="kyc">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('kyc')">&times;</span>
+    <h2>KYC Policy</h2>
+    <p>For demat or financial account-related services, users may be required to complete KYC using valid documents such as PAN, Aadhaar, bank details, and other verification information as required by applicable laws and partners.</p>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("active");
+  });
+});
+
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+  reveals.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight - 100){
+      el.classList.add("active");
+    }
+  });
+});
+
+document.querySelectorAll(".faq-q").forEach(q=>{
+  q.addEventListener("click",()=>{
+    q.parentElement.classList.toggle("active");
+  });
+});
+
+let counted=false;
+window.addEventListener("scroll",()=>{
+  if(counted)return;
+  const stats=document.querySelector(".stat");
+  if(stats && stats.getBoundingClientRect().top < window.innerHeight){
+    counted=true;
+    document.querySelectorAll("[data-count]").forEach(counter=>{
+      let target=+counter.dataset.count;
+      let count=0;
+      let speed=target/90;
+      let timer=setInterval(()=>{
+        count+=speed;
+        if(count>=target){
+          counter.innerText=target+(target===100?"%":"+");
+          clearInterval(timer);
+        }else{
+          counter.innerText=Math.floor(count);
+        }
+      },20);
+    });
+  }
+});
+
+function calculateBrokerage(){
+  let buy=+document.getElementById("buy").value;
+  let sell=+document.getElementById("sell").value;
+  let qty=+document.getElementById("qty").value;
+
+  if(!buy || !sell || !qty){
+    alert("Please enter buy price, sell price and quantity.");
+    return;
+  }
+
+  let turnover=(buy+sell)*qty;
+  let gross=(sell-buy)*qty;
+  let brokerage=Math.min(turnover*0.0003,40);
+  let charges=turnover*0.0008;
+  let net=gross-brokerage-charges;
+
+  document.getElementById("turnover").innerText="₹"+turnover.toFixed(2);
+  document.getElementById("brokerage").innerText="₹"+brokerage.toFixed(2);
+  document.getElementById("charges").innerText="₹"+charges.toFixed(2);
+  document.getElementById("profit").innerText="₹"+net.toFixed(2);
+}
+
+function openModal(id){
+  document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+  document.getElementById(id).style.display="none";
+}
+
+function submitForm(e){
+  e.preventDefault();
+  alert("Thank you for contacting DhanBazaar. Our team will connect with you soon.");
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>
